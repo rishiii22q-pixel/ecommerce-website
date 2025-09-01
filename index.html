@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopSwift — Demo Store</title>
+  <meta name="description" content="Accessible, mobile-first demo e-commerce UI built with vanilla HTML/CSS/JS" />
+
+  <!-- Critical CSS inline -->
+  <style>
+    :root{ --bg:#0b0c10; --card:#12141a; --text:#e6e7ea; --muted:#aeb2bd; --brand:#6c5ce7; --accent:#22c55e; --radius:12px }
+    *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:var(--text);background:var(--bg)}img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:1rem}
+    header{position:sticky;top:0;background:rgba(11,12,16,.66);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.03);}
+    .top{display:flex;gap:.5rem;align-items:center}
+    .brand{display:flex;gap:.5rem;align-items:center;font-weight:700}
+    .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#8a7bff)}
+    .search{flex:1;margin:0 .5rem}
+    .search input{width:100%;padding:.6rem .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.06);background:transparent;color:var(--text)}
+    .icon-btn{background:transparent;border:0;padding:.45rem;border-radius:10px;color:var(--text);cursor:pointer}
+  </style>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="top" role="navigation" aria-label="Main navigation">
+        <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <a href="#" class="brand" aria-label="ShopSwift home"><span class="logo"></span><span>ShopSwift</span></a>
+        <form class="search" role="search" onsubmit="event.preventDefault();">
+          <input id="q" name="q" type="search" placeholder="Search products..." aria-label="Search products" autocomplete="off" />
+        </form>
+        <div style="display:flex;gap:.4rem;align-items:center">
+          <button class="icon-btn" id="cartBtn" aria-haspopup="dialog" aria-controls="cartDialog">🛒<span id="cartCount">0</span></button>
+          <button class="icon-btn" id="acctBtn" aria-label="Account">👤</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+
+    <!-- Carousel -->
+    <section class="carousel-section" aria-label="Featured">
+      <div class="carousel" id="heroCarousel">
+        <div class="carousel-track"></div>
+        <button class="carousel-btn prev">‹</button>
+        <button class="carousel-btn next">›</button>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="toolbar" id="catalog">
+      <div class="chips"></div>
+      <select id="sort">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating-desc">Rating: High to Low</option>
+        <option value="newest">Newest</option>
+      </select>
+    </section>
+
+    <!-- Products -->
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <!-- Cart Dialog -->
+  <dialog id="cartDialog">
+    <div class="panel">
+      <header>
+        <strong>Cart</strong>
+        <button class="icon-btn" id="closeCart">✕</button>
+      </header>
+      <div id="cartList"></div>
+      <div>
+        <div><strong>Total</strong><strong id="cartTotal">₹0</strong></div>
+        <div>
+          <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+          <button class="btn btn-ghost" id="clearCartBtn">Clear</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Product Template -->
+  <template id="productTpl">
+    <article class="card">
+      <div class="media">
+        <img alt="">
+        <span class="badge" hidden>Sale</span>
+      </div>
+      <div class="info">
+        <div class="title"></div>
+        <div class="meta"></div>
+        <div class="price-row"><div class="price"></div><div class="price-old" hidden></div></div>
+        <div class="actions"><button class="btn btn-ghost" data-action="quick">Quick view</button><button class="btn btn-primary" data-action="add">Add</button></div>
+      </div>
+    </article>
+  </template>
+
+  <div id="toast"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
